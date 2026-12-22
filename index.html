@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shibilu &amp; Shana · Wedding Invitation</title>
+<meta name="description" content="You are invited to the Nikah of Shibilu &amp; Shana · Tuesday, 15 June 2027 · Khayaal Palace, Mankada">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shibilu &amp; Shana">
+<meta property="og:title" content="Shibilu &amp; Shana · Wedding Invitation">
+<meta property="og:description" content="Tuesday, 15 June 2027 · Khayaal Palace, Mankada. Tap to open your invitation.">
+<meta property="og:url" content="https://murshiddoc.github.io/shibilu-shana/">
+<meta property="og:image" content="https://murshiddoc.github.io/shibilu-shana/preview.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#270923">
+<meta name="x-search" content="A digital wedding (Nikah) invitation website for Shibilu and Shana. Guests tap a gold emblem to open the invitation, then scroll through the couple's photos, a blessing, a live countdown, the event times and a map button for the venue. Deep plum and gold, ornate and celebratory, like an e-invite or wedding microsite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#270923;--bg2:#3a1034;--gold:#d9b46a;--gold2:#f3dca6;--ink:#f6ead8;--soft:#d9c3cf}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 'Cormorant Garamond',Georgia,serif;overflow-x:clip;text-align:center}
+h1,h2,p{margin:0}
+.ar{font-family:'Amiri',serif;color:var(--gold);direction:rtl}
+.script{font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold)}
+.star{color:var(--gold);letter-spacing:14px;font-size:16px;margin:8px 0}
+section{padding:72px 20px;max-width:760px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#gate{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.door{position:absolute;top:0;bottom:0;width:50%;background:var(--bg);transition:transform 1.4s cubic-bezier(.7,0,.3,1)}
+.door.l{left:0;border-right:1px solid var(--gold)}.door.r{right:0;border-left:1px solid var(--gold)}
+.door::after{content:"";position:absolute;inset:18px;border:1px solid rgba(217,180,106,.45)}
+.door.l::after{border-right:0}.door.r::after{border-left:0}
+#gate.open .l{transform:translateX(-101%)}#gate.open .r{transform:translateX(101%)}
+#gate.open .seal{opacity:0;transform:scale(.6)}
+#gate.gone{display:none}
+.seal{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:22px;transition:opacity .6s,transform .6s;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer}
+.seal svg{width:min(230px,58vw);height:auto;animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 18px rgba(217,180,106,.55))}}
+.seal small{font-size:15px;letter-spacing:3px;color:var(--gold2)}
+.seal .arrow{animation:bob 1.6s ease-in-out infinite;color:var(--gold)}
+@keyframes bob{50%{transform:translateY(6px)}}
+</style>
+<style>
+#music{position:fixed;top:14px;right:14px;z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:rgba(39,9,35,.85);color:var(--gold2);display:none;align-items:center;justify-content:center;cursor:pointer}
+#music.show{display:flex}
+#music:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+#music .off{display:none}#music[aria-pressed=false] .on{display:none}#music[aria-pressed=false] .off{display:block}
+</style>
+<button id="music" type="button" aria-pressed="true" aria-label="Music on or off">
+  <svg class="on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+  <svg class="off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+<div id="gate" role="dialog" aria-label="Open the invitation">
+  <div class="door l"></div><div class="door r"></div>
+  <button class="seal" id="openBtn" type="button">
+    <svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#d9b46a">
+      <circle cx="100" cy="100" r="94" stroke-width="2"/>
+      <circle cx="100" cy="100" r="84" stroke-width="1"/>
+      <g stroke-width="1.2">
+        <path d="M100 6 l6 10 -6 10 -6 -10z"/><path d="M100 174 l6 10 -6 10 -6 -10z"/>
+        <path d="M6 100 l10 6 10 -6 -10 -6z"/><path d="M174 100 l10 6 10 -6 -10 -6z"/>
+      </g>
+      <text x="100" y="118" text-anchor="middle" fill="#d9b46a" stroke="none" font-family="Great Vibes, cursive" font-size="58">S &amp; S</text>
+    </svg>
+    <span style="font-size:22px">Shibilu &amp; Shana</span>
+    <small>TAP TO OPEN YOUR INVITATION</small>
+    <span class="arrow" aria-hidden="true">&#8595;</span>
+  </button>
+</div>
+
+<style>
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-top:56px}
+.hero .ar{font-size:clamp(28px,6vw,40px);line-height:1.4}
+.lead{font-size:15px;letter-spacing:3px;color:var(--soft)}
+.couple{position:relative;margin:18px 0 0;width:min(360px,78vw)}
+.couple::before{content:"";position:absolute;left:-9%;right:-9%;top:16%;bottom:2%;border:2px solid var(--gold);border-radius:999px 999px 0 0;background:radial-gradient(ellipse at 50% 30%,rgba(217,180,106,.22),transparent 70%)}
+.couple::after{content:"";position:absolute;left:-6%;right:-6%;top:18.5%;bottom:2%;border:1px solid rgba(217,180,106,.45);border-bottom:0;border-radius:999px 999px 0 0}
+.couple img{position:relative;z-index:1;width:100%;height:auto;display:block}
+.ground{width:min(460px,92vw);height:2px;background:var(--gold);margin-top:-2px}
+.names{font-size:clamp(58px,14vw,104px);line-height:1.05}
+.names span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.5em;color:var(--ink)}
+.when{font-size:20px;letter-spacing:2px;color:var(--gold2)}
+</style>
+<main>
+<section class="hero">
+  <p class="ar" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+  <p class="lead">IN THE NAME OF ALLAH, THE MOST GRACIOUS, THE MOST MERCIFUL</p>
+  <figure class="couple"><img src="couple.webp" width="900" height="1350" alt="Illustration of a bride and groom standing together"></figure>
+  <div class="ground" aria-hidden="true"></div>
+  <h1 class="script names">Shibilu <span>&amp;</span> Shana</h1>
+  <p class="when">Tuesday, 15 June 2027</p>
+</section>
+
+<style>
+.card{border:1px solid var(--gold);padding:44px clamp(20px,6vw,56px);position:relative;background:var(--bg2)}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(217,180,106,.35);pointer-events:none}
+.card h2{font-size:clamp(40px,9vw,60px);line-height:1.1;margin-bottom:16px}
+.card p+p{margin-top:14px}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:26px;font-style:italic;color:var(--soft)}
+.fam b{display:block;font-style:normal;color:var(--ink);font-size:21px}
+</style>
+<section>
+  <p class="star" aria-hidden="true">✦ ✦ ✦</p>
+  <div class="card">
+    <h2 class="script">You are invited</h2>
+    <p>With the blessings of Almighty Allah, we joyfully request the pleasure of your company at the Nikah of our beloved children.</p>
+    <p>Your presence and duas will make our happiness complete.</p>
+    <div class="fam">
+      <p>Son of<b>[Groom's father] &amp; [Groom's mother]</b></p>
+      <p>Daughter of<b>[Bride's father] &amp; [Bride's mother]</b></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.dua .ar{font-size:clamp(26px,6vw,36px);line-height:1.7}
+.dua p.en{margin-top:16px;font-style:italic;color:var(--soft);max-width:560px;margin-inline:auto}
+</style>
+<section class="dua">
+  <p class="star" aria-hidden="true">✦ ✦ ✦</p>
+  <p class="ar" lang="ar">بَارَكَ ٱللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+  <p class="en">May Allah bless you both, shower His blessings upon you, and unite you in goodness.</p>
+</section>
+
+<style>
+.count h2{font-size:clamp(40px,9vw,58px);margin-bottom:24px}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,3vw,22px);max-width:560px;margin:0 auto}
+.clock div{aspect-ratio:1;border-radius:50%;border:2px solid var(--gold);box-shadow:inset 0 0 0 5px var(--bg),inset 0 0 0 6px rgba(217,180,106,.5);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.clock b{font-size:clamp(26px,7vw,44px);line-height:1;color:var(--gold2);font-weight:600}
+.clock small{font-size:13px;letter-spacing:1px;color:var(--soft)}
+.count p.note{margin-top:18px;font-size:16px;color:var(--soft)}
+</style>
+<section class="count">
+  <h2 class="script">Counting the days</h2>
+  <div class="clock" aria-live="polite">
+    <div><b id="cd">–</b><small>Days</small></div>
+    <div><b id="ch">–</b><small>Hours</small></div>
+    <div><b id="cm">–</b><small>Minutes</small></div>
+    <div><b id="cs">–</b><small>Seconds</small></div>
+  </div>
+  <p class="note" id="cnote"></p>
+</section>
+
+<style>
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px}
+.ev{border:1px solid var(--gold);padding:28px 20px;background:var(--bg2)}
+.ev h3{margin:0;font-family:'Great Vibes',cursive;font-weight:400;font-size:40px;color:var(--gold);line-height:1.1}
+.ev p{margin-top:8px}
+.venue{margin-top:30px}
+.venue b{font-size:26px;display:block}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:20px;min-height:48px;padding:0 28px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;font-size:17px;letter-spacing:2px;border-radius:999px;transition:background .3s}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:var(--bg);outline:none}
+</style>
+<section>
+  <h2 class="script" style="font-size:clamp(40px,9vw,58px)">When &amp; where</h2>
+  <div class="events">
+    <div class="ev"><h3>Nikah</h3><p>Tuesday, 15 June 2027</p><p style="color:var(--gold2)">[Time]</p></div>
+    <div class="ev"><h3>Reception</h3><p>Tuesday, 15 June 2027</p><p style="color:var(--gold2)">[Time]</p></div>
+  </div>
+  <div class="venue">
+    <b>Khayaal Palace</b>
+    <p style="color:var(--soft);font-style:italic">Karimala View Point, Mankada,<br>Kerala 679324</p>
+    <a class="btn" id="mapBtn" href="https://www.google.com/maps/search/?api=1&amp;query=254M%2BV57%20Mankada%2C%20Kerala%20679324" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      OPEN IN MAPS
+    </a>
+  </div>
+</section>
+
+<style>
+.close h2{font-size:clamp(48px,11vw,76px);line-height:1.1;margin-bottom:16px}
+.close p{max-width:580px;margin-inline:auto}
+.close p+p{margin-top:12px}
+footer{padding:28px 20px 48px;font-size:15px;color:var(--soft);letter-spacing:1px}
+</style>
+<section class="close">
+  <p class="star" aria-hidden="true">✦ ✦ ✦</p>
+  <h2 class="script">See you there!</h2>
+  <p>Alhamdulillah for this beautiful new beginning. Please join us, and keep the couple in your duas.</p>
+  <p style="color:var(--gold2)">With love and best compliments,<br>[Family names]</p>
+</section>
+</main>
+<footer>RSVP · [Phone number]</footer>
+
+<script>
+{
+  // Wedding day, India time (+05:30). Change the time once the Nikah time is known.
+  const WEDDING = '2027-06-15T00:00:00+05:30';
+  const gate = document.getElementById('gate');
+  // Background song (looped), starts when the guest taps to open
+  const btn = document.getElementById('music');
+  const song = new Audio('song.mp3');
+  song.loop = true; song.preload = 'auto'; song.volume = 0.8;
+  const startMusic = () => {
+    song.play().then(() => btn.classList.add('show')).catch(() => btn.classList.add('show'));
+  };
+  btn.addEventListener('click', () => {
+    const on = btn.getAttribute('aria-pressed') === 'true';
+    if (on) song.pause(); else song.play().catch(() => {});
+    btn.setAttribute('aria-pressed', String(!on));
+  });
+  song.addEventListener('pause', () => btn.setAttribute('aria-pressed', 'false'));
+  song.addEventListener('play', () => btn.setAttribute('aria-pressed', 'true'));
+
+  const open = () => {
+    if (gate.classList.contains('open')) return;
+    startMusic();
+    gate.classList.add('open');
+    setTimeout(() => gate.classList.add('gone'), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1500);
+  };
+  gate.addEventListener('click', open);
+  gate.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') open(); });
+  document.getElementById('openBtn').focus({ preventScroll: true });
+
+  const el = id => document.getElementById(id);
+  const note = el('cnote');
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    if (!WEDDING) { note.textContent = 'The countdown starts once the date is set.'; return; }
+    let s = Math.max(0, Math.floor((new Date(WEDDING) - Date.now()) / 1000));
+    el('cd').textContent = Math.floor(s / 86400);
+    el('ch').textContent = pad(Math.floor(s % 86400 / 3600));
+    el('cm').textContent = pad(Math.floor(s % 3600 / 60));
+    el('cs').textContent = pad(s % 60);
+    note.textContent = s === 0 ? 'Today is the day! Alhamdulillah.' : '';
+  };
+  tick();
+  const timer = setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>
